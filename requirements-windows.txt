@@ -1,0 +1,17 @@
+# Windows runtime requirements (used for the offline wheelhouse in the deployable zip).
+# tzdata and colorama are listed explicitly: Windows has no system time-zone database
+# (needed for Asia/Kolkata scheduling) and click needs colorama on Windows consoles.
+fastapi>=0.115
+uvicorn>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+pydantic-settings>=2.3
+httpx>=0.27
+apscheduler>=3.10,<4
+shapely>=2.0
+pyshp>=2.3
+python-multipart>=0.0.9
+tzdata>=2024.1
+tzlocal>=5.0
+colorama>=0.4
+greenlet>=3.0
