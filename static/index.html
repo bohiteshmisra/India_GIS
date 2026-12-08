@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India GIS Data Portal</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◈</span>
+    <div><h1>India GIS Data Portal</h1><p>Crop · Rainfall · Weather · Population — State to Village</p></div>
+  </div>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search a state, district, GP, village or LGD code" autocomplete="off">
+    <ul id="searchResults" class="results" hidden></ul>
+  </div>
+  <a class="apilink" href="/docs" target="_blank" rel="noopener">API docs</a>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel">
+    <section class="card">
+      <h2>Area</h2>
+      <nav id="breadcrumb" class="crumbs"></nav>
+      <div class="field"><label for="sel-state">State</label><select id="sel-state" data-level="state"></select></div>
+      <div class="field"><label for="sel-district">District</label><select id="sel-district" data-level="district" disabled></select></div>
+      <div class="field"><label for="sel-block">Block</label><select id="sel-block" data-level="block" disabled></select></div>
+      <div class="field"><label for="sel-gp">Gram Panchayat</label><select id="sel-gp" data-level="gp" disabled></select></div>
+      <div class="field"><label for="sel-village">Village</label><select id="sel-village" data-level="village" disabled></select></div>
+    </section>
+
+    <section class="card">
+      <h2>Parameter</h2>
+      <div class="tabs" id="paramTabs" role="tablist"></div>
+      <div class="field"><label for="sel-metric">Metric</label><select id="sel-metric"></select></div>
+      <div class="field" id="dimField" hidden><label for="sel-dim">Crop | Season</label><select id="sel-dim"></select></div>
+      <div class="field"><label for="sel-period">Period</label><select id="sel-period"></select></div>
+      <div id="legend" class="legend"></div>
+      <div class="row-actions">
+        <button id="btnExport" class="btn ghost" type="button">Export CSV</button>
+        <button id="btnRefresh" class="btn ghost" type="button" title="Fetch live data for the area now">Refresh live</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Ranking <small id="rankLabel"></small></h2>
+      <table class="rank"><thead><tr><th>#</th><th>Name</th><th class="num">Value</th></tr></thead><tbody id="rankBody"></tbody></table>
+    </section>
+  </aside>
+
+  <section class="mapwrap">
+    <div id="map"></div>
+    <div id="loading" class="loading" hidden>Loading…</div>
+  </section>
+
+  <aside class="detail" id="detail" hidden>
+    <button class="close" id="closeDetail" aria-label="Close details">×</button>
+    <p class="eyebrow" id="dLevel"></p>
+    <h2 id="dName"></h2>
+    <p class="muted" id="dCodes"></p>
+    <div class="weather" id="dWeather"></div>
+    <h3>7-day forecast</h3>
+    <canvas id="chartForecast" height="150"></canvas>
+    <h3>Daily rainfall, last 30 days <select id="rainSource" class="mini"><option value="OPEN_METEO">Open-Meteo</option><option value="NASA_POWER">NASA POWER</option></select></h3>
+    <p class="muted" id="rainTotal"></p>
+    <canvas id="chartRain" height="150"></canvas>
+    <h3>All indicators</h3>
+    <div id="dSummary"></div>
+    <button id="btnDrill" class="btn" type="button" hidden>Show sub-units on map</button>
+  </aside>
+</main>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "_readme": "Map data.gov.in datasets to portal parameters. Find a dataset on https://data.gov.in, open its API tab, copy the resource ID and the column names from a sample response, then set enabled=true. 'level' is the admin level the rows describe; 'fields' names the columns holding the place names and period; each metric names its value column (optional 'scale' multiplies the value, e.g. 1000 when the source reports '000 tonnes). Restart the service or call POST /api/v1/refresh/datagov after editing.",
+  "datasets": [
+    {
+      "key": "crop_production_district",
+      "enabled": false,
+      "resource_id": "PUT-RESOURCE-ID-HERE",
+      "parameter": "crop",
+      "level": "district",
+      "fields": {"state": "state_name", "district": "district_name", "period": "crop_year", "crop": "crop", "season": "season"},
+      "metrics": {
+        "area_ha": {"field": "area_", "unit": "ha"},
+        "production_tonnes": {"field": "production_", "unit": "tonnes"}
+      },
+      "filters": {}
+    },
+    {
+      "key": "rainfall_subdivision_or_district",
+      "enabled": false,
+      "resource_id": "PUT-RESOURCE-ID-HERE",
+      "parameter": "rainfall",
+      "level": "district",
+      "fields": {"state": "state", "district": "district", "period": "year"},
+      "metrics": {
+        "annual_mm": {"field": "annual", "unit": "mm"},
+        "normal_mm": {"field": "normal", "unit": "mm"}
+      },
+      "filters": {}
+    },
+    {
+      "key": "census_2011_district_pca",
+      "enabled": false,
+      "resource_id": "PUT-RESOURCE-ID-HERE",
+      "parameter": "population",
+      "level": "district",
+      "default_period": "2011",
+      "fields": {"state": "state_name", "district": "district_name"},
+      "metrics": {
+        "total": {"field": "population", "unit": "persons"},
+        "male": {"field": "male", "unit": "persons"},
+        "female": {"field": "female", "unit": "persons"},
+        "literates": {"field": "literate", "unit": "persons"}
+      },
+      "filters": {}
+    }
+  ]
+}
